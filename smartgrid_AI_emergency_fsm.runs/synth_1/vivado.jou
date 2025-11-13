@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Fri Nov  7 13:19:57 2025
+# Process ID         : 19828
+# Current directory  : C:/Users/jptam/smartgrid_AI_emergency_fsm/smartgrid_AI_emergency_fsm.runs/synth_1
+# Command line       : vivado.exe -log fsm_emergency_controller.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source fsm_emergency_controller.tcl
+# Log file           : C:/Users/jptam/smartgrid_AI_emergency_fsm/smartgrid_AI_emergency_fsm.runs/synth_1/fsm_emergency_controller.vds
+# Journal file       : C:/Users/jptam/smartgrid_AI_emergency_fsm/smartgrid_AI_emergency_fsm.runs/synth_1\vivado.jou
+# Running On         : jp
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz
+# CPU Frequency      : 2112 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 16917 MB
+# Swap memory        : 1811 MB
+# Total Virtual      : 18729 MB
+# Available Virtual  : 4803 MB
+#-----------------------------------------------------------
+source fsm_emergency_controller.tcl -notrace

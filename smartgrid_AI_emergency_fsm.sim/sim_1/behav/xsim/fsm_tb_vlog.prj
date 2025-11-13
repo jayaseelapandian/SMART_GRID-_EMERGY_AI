@@ -1,0 +1,10 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  \
+"../../../../smartgrid_AI_emergency_fsm.srcs/sources_1/new/FSM_emergency_controll_AI.v" \
+"../../../../smartgrid_AI_emergency_fsm.srcs/sim_1/new/FSM_control_AI.tb" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

@@ -1,0 +1,58 @@
+`timescale 1ns / 1ps
+
+module fsm_tb;
+    reg clk, reset;
+    reg emergency;
+    wire [1:0] signal;
+
+    // File handling
+    integer file, r;
+
+    // DUT instance
+    fsm_emergency_controller uut (
+        .clk(clk),
+        .reset(reset),
+        .emergency(emergency),
+        .signal(signal)
+    );
+
+    // Clock generator: 10ns period
+    always #5 clk = ~clk;
+
+    initial begin
+        // For monitoring in console
+        $monitor("Time=%0t | Emergency=%b | Signal=%b", 
+                 $time, emergency, signal);
+
+        // For waveform dump
+        $dumpfile("fsm_wave.vcd");
+        $dumpvars(0, fsm_tb);
+
+        // Initial values
+        clk = 0;
+        reset = 1;
+        emergency = 0;
+
+        // Apply reset
+        #20 reset = 0;
+
+        // Open input file
+        file = $fopen("C:/Users/jptam/smartgrid_AI_emergency_fsm/test_input.txt", "r");
+        if (file == 0) begin
+            $display("Failed to open input file!");
+            $finish;
+        end
+
+        // Read emergency values line by line
+        while (!$feof(file)) begin
+            r = $fscanf(file, "%d\n", emergency);
+            @(posedge clk);  // sync with clock edge
+        end
+
+        // Close file and finish simulation
+        $fclose(file);
+        #20; // small delay
+        $finish;
+    end
+
+endmodule
